@@ -1151,7 +1151,7 @@ function selecionarServicoNovoAgendamento(servicoId: string) {
                         </span>
                     </div>
 
-                    <div style={estiloContainerCalendario}>
+                   <div className="agenda-container-calendario" style={estiloContainerCalendario}>
 
                         <div
                             style={{

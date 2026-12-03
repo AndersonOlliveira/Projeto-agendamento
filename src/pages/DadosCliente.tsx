@@ -14,14 +14,13 @@ export default function DadosCliente() {
 
     const dados = location.state as DadosAgendamento | null;
 
-    console.log("PEGANOD OS DADOS VINDO DO LACATION STATE " ,  dados);
-
     const [cliente, setNome] = useState("");
     const [telefone, setTelefone] = useState("");
     const [email, setEmail] = useState("");
-    const [carregando, setCarregando] = useState(true);
+    const [carregando, setCarregando] = useState(false);
     const [erro, setErro] = useState("");
-    const [proff, setProff] = useState<RespostaAgendamento[]>([]);
+    const [mensagemSucesso, setMensagemSucesso] = useState("");
+    const [agendamentoCriado, setAgendamentoCriado] = useState(false);
 
     if (!dados) {
         return (
@@ -34,46 +33,82 @@ export default function DadosCliente() {
         );
     }
 
-   const confirmarAgendamento = () => {
-    // Validação opcional
-    if (!cliente) {
+   const confirmarAgendamento = async () => {
+
+    setErro("");
+    setMensagemSucesso("");
+
+    if (!cliente.trim()) {
         setErro("Nome do cliente não informado.");
         return;
     }
 
-    // Configura os estados de carregamento
-    setCarregando(true);
-    setErro("");
+    if (!telefone.trim()) {
+        setErro("Telefone do cliente não informado.");
+        return;
+    }
 
-    // Monta o objeto combinado com a nova interface
+    const telefoneLimpo = telefone.replace(/\D/g, "");
+
+if (!/^\d{11}$/.test(telefoneLimpo)) {
+    setErro("Telefone inválido. Informe o DDD e um celular com 9 dígitos. Exemplo: (19) 99710-1711.");
+    return;
+}
+    if (agendamentoCriado || carregando) {
+        return;
+    }
+
+    setCarregando(true);
+
     const dadosParaEnviar = {
-        servico_id: dados.servicoId,
+        servico_id: dados.servico_id,
         servicoNome: dados.servicoNome,
         horario: dados.horario,
         inicio: dados.horario.inicio,
-        profissional_id: dados.profissionalId,
+        profissional_id: dados.profissional_id,
         profissionalNome: dados.profissionalNome,
         data: dados.data,
-        cliente: { nome: cliente, email, telefone }
+        cliente: {
+            nome: cliente,
+            email,
+            telefone
+        }
     } as unknown as DadosAgendamento;
 
-    // CHAMA A API DIRETO (Sem useEffect aqui dentro!)
-    criarAgendamento(dadosParaEnviar)
-      .then((result) => {
-          if (result.status) {
-              setProff(result.dados);
-          } else {
-              setProff([]);
-              setErro("Nenhum profissional encontrado para este serviço.");
-          }
-      })
-      .catch((error) => {
-          setErro(error.message || "Erro ao carregar profissionais.");
-      })
-      .finally(() => {
-          setCarregando(false);
-      });
-  };
+    try {
+
+        const result = await criarAgendamento(dadosParaEnviar);
+
+        if (result.sucesso) {
+
+            setMensagemSucesso(
+                result.message || "Agendamento realizado com sucesso!"
+            );
+
+            setAgendamentoCriado(true);
+
+        } else {
+
+            setErro(
+                result.erro || "Não foi possível realizar o agendamento."
+            );
+
+        }
+
+    } catch (error) {
+
+        setErro(
+            error instanceof Error
+                ? error.message
+                : "Erro ao realizar o agendamento. Tente novamente."
+        );
+
+    } finally {
+
+        setCarregando(false);
+
+    }
+};
 
 
     return (
@@ -91,6 +126,17 @@ export default function DadosCliente() {
 
             <div className="form-cliente">
                 <h3>Seus dados</h3>
+                {mensagemSucesso && (
+    <div className="mensagem-sucesso">
+        {mensagemSucesso}
+    </div>
+)}
+
+{erro && (
+    <div className="mensagem-erro">
+        {erro}
+    </div>
+)}
 
                 <label>Nome completo</label>
                 <input
@@ -118,21 +164,26 @@ export default function DadosCliente() {
                         className="btn-voltar"
                         onClick={() => navigate("/agendamento", {
                             state: {
-                                servicoId: dados.servicoId,
-                                servicoNome: dados.servicoNome
+                                servicoId: dados.servico_id,
+                                servicoNome: dados.profissional_id
                             }
                         })}
                     >
                         Voltar
                     </button>
 
-                    <button
-                        type="button"
-                        className="btn-confirmar"
-                        onClick={confirmarAgendamento}
-                    >
-                        Confirmar agendamento
-                    </button>
+                  <button
+    type="button"
+    className="btn-confirmar"
+    onClick={confirmarAgendamento}
+    disabled={carregando || agendamentoCriado}
+>
+    {carregando
+        ? "Realizando agendamento..."
+        : agendamentoCriado
+            ? "Agendamento confirmado"
+            : "Confirmar agendamento"}
+</button>
                 </div>
             </div>
         </div>

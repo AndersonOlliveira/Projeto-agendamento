@@ -24,8 +24,7 @@ interface DadosNavegacao {
     // const [carregando, setCarregando] = useState(true);
     // const [erro, setErro] = useState("");
     const [profissionalSelecionado, setProfissionalSelecionado] = useState<number | null>(null);
-    const [horarioSelecionado, setHorarioSelecionado] = useState<string | null>(null);
-    
+    const [horarioSelecionado, setHorarioSelecionado] = useState<HorarioDisponivel | null>(null);    
     const dados = location.state as DadosNavegacao | null;
 
     const hoje = new Date();
@@ -103,17 +102,17 @@ interface DadosNavegacao {
 
     l_disponibilidade( profissionalSelecionado,servicoId, dataSelecionada)
         .then((result) => {
-            if (result.status) {
-                setProffHorDisponivel(result.dados);
-            } else {
-                setProffHorDisponivel([]);
-                setErro("Nenhum horário disponível para este profissional.");
-            }
-        })
-        .catch((error) => {
-            setProffHorDisponivel([]);
-            setErro(error.message || "Erro ao carregar disponibilidade.");
-        })
+    console.log("RETORNO COMPLETO:", result);
+    console.log("DADOS DOS HORÁRIOS:", result.dados);
+
+    if (result.status) {
+        setProffHorDisponivel(result.dados || []);
+        setErro("");
+    } else {
+        setProffHorDisponivel([]);
+        setErro("Nenhum horário disponível para este profissional.");
+    }
+})
         .finally(() => {
             setCarregando(false);
             setHorarioSelecionado(null);
@@ -122,7 +121,7 @@ interface DadosNavegacao {
 }, [profissionalSelecionado, servicoId,  dataSelecionada]);
     
     if (carregando) return <p>Carregando serviços...</p>;
-    if (erro) return <p>{erro}</p>;
+    // if (erro) return <p>{erro}</p>;
  
     // console.warn('HORARIOS' ,hrDisponivel);
     // console.warn('horarioSelecionado' ,horarioSelecionado);
@@ -130,11 +129,11 @@ interface DadosNavegacao {
     const profissionalSelecionadoNome =
         proff.find((profissional) => profissional.id === profissionalSelecionado)?.nome ?? "";
 
-    const podeConfirmarHorario =
-        Boolean(servicoId) &&
-        Boolean(profissionalSelecionado) &&
-        Boolean(dataSelecionada) &&
-        Boolean(horarioSelecionado);
+    // const podeConfirmarHorario =
+    //     Boolean(servicoId) &&
+    //     Boolean(profissionalSelecionado) &&
+    //     Boolean(dataSelecionada) &&
+    //     Boolean(horarioSelecionado);
 
     const confirmarEAvancar = () => {
     
@@ -143,43 +142,38 @@ interface DadosNavegacao {
 
         }
             
-            
-    console.log(horarioSelecionado);
-    console.log(profissionalSelecionado);
-    console.log(profissionalSelecionadoNome);
-    console.log(dataSelecionada);
-    console.log(horarioSelecionado);
     
     navigate("/preenchimento-dados", { 
          state: {
-                servicoId,
-                servicoNome,
-                profissionalId: profissionalSelecionado,
-                profissionalNome: profissionalSelecionadoNome,
-                data: dataSelecionada,
-                horario: horarioSelecionado,
+            servico_id: servicoId,
+            servicoNome,
+            profissional_id: profissionalSelecionado,
+            profissionalNome: profissionalSelecionadoNome,
+            data: dataSelecionada,
+            horario: horarioSelecionado,
+
             },
          });
 };
-    const confirmarHorario = () => {
-        if (!podeConfirmarHorario) return;
+    // const confirmarHorario = () => {
+    //     if (!podeConfirmarHorario) return;
 
-        navigate("/agendamento", {
-            state: {
-                servicoId,
-                servicoNome,
-                profissionalId: profissionalSelecionado,
-                profissionalNome: profissionalSelecionadoNome,
-                data: dataSelecionada,
-                horario: horarioSelecionado,
-            },
-        });
-    };
+    //     navigate("/agendamento", {
+    //         state: {
+    //             servicoId,
+    //             servicoNome,
+    //             profissionalId: profissionalSelecionado,
+    //             profissionalNome: profissionalSelecionadoNome,
+    //             data: dataSelecionada,
+    //             horario: horarioSelecionado,
+    //         },
+    //     });
+    // };
 
-    const selecionarHorario = () => {
-        if (!horarioSelecionado) return;
-        confirmarHorario();
-    };
+    // const selecionarHorario = () => {
+    //     if (!horarioSelecionado) return;
+    //     confirmarHorario();
+    // };
 
     return (
         <div className="calendario-container">
@@ -221,8 +215,9 @@ interface DadosNavegacao {
                                     console.log("Profissional selecionado:", profissional.id);
                                     setProfissionalSelecionado(profissional.id);
                                 }}>
-                                <span style={{ color: "blue" }}>{profissional.nome}</span>
+                                {/* <span style={{ color: "blue" }}>{profissional.nome}</span> */}
 
+                                    <span>{profissional.nome}</span>
                                 {profissionalSelecionado === profissional.id && (
                                     <span> ✓ Selecionado</span>
                                 )}
@@ -233,11 +228,11 @@ interface DadosNavegacao {
 
                <div className="horarios-container">
                     <h3>Horários disponíveis</h3>
+                    {erro && <p className="mensagem-erro">{erro}</p>}
                      <div>
                         {hrDisponivel.length > 0 ? (
                             <div className="lista-horarios">
-                                {hrDisponivel.map((horario) => {
-
+                               {hrDisponivel.map((horario) => {
                                     const isSelecionado =
                                         horarioSelecionado?.inicio === horario.inicio;
 
@@ -258,7 +253,10 @@ interface DadosNavegacao {
                                 })}
                             </div>
                         ) : (
-                            <p>Nenhum horário disponível para esta data.</p>
+                            <p>
+                                {erro || "Nenhum horário disponível para este profissional. Selecione outra data para consultar os horários."}
+                            </p>
+
                         )}
 
                         <div className="acao-horario">
@@ -272,11 +270,11 @@ interface DadosNavegacao {
                                 Confirmar e seguir
                             </button>
                               <button
-                        type="button"
-                        className="btn-voltar"
-                        onClick={() => navigate("/servicos", {  })}>
-                        Voltar
-                         </button>
+                                type="button"
+                                className="btn-voltar"
+                                onClick={() => navigate("/servicos", {  })}>
+                                Voltar
+                                </button>
                         </div>
                     </div>
                  </div>

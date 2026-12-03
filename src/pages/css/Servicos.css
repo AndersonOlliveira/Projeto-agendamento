@@ -167,6 +167,23 @@
   transform: scale(.98);
 }
 
+.btn-instalar-pwa {
+    background: #198754;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-instalar-pwa:hover {
+    background: #146c43;
+}
+
+
 /* RESPONSIVO */
 @media (max-width: 768px) {
   .servicos-header h1 {

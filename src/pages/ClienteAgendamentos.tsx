@@ -71,8 +71,6 @@ export default function Mgendamento() {
 
     const [erroReagendamento, setErroReagendamento] = useState("");
 
-
-    console.warn('DADOS DO AGEDAMENTO ' ,agendamento);
     const [erro, setErro] = useState("");
 
     useEffect(() => {
@@ -86,7 +84,7 @@ export default function Mgendamento() {
             try {
 
                 const resposta = await fetch(
-                    `${API_URL}/api/meu-agendamento/${encodeURIComponent(token)}`
+                    `${API_URL}/meu-agendamento/${encodeURIComponent(token)}`
                 );
 
                 const resultado: RespostaAPI = await resposta.json();
@@ -136,7 +134,7 @@ export default function Mgendamento() {
             });
 
             const resposta = await fetch(
-                `${API_URL}/api/disponibilidade?${parametros.toString()}`
+                `${API_URL}/disponibilidade?${parametros.toString()}`
             );
 
             const resultado: RespostaDisponibilidade =
@@ -182,7 +180,7 @@ const confirmarReagendamento = async () => {
         setMensagem("");
 
         const resposta = await fetch(
-            `${API_URL}/api/agendamentos/reagendar`,
+            `${API_URL}/agendamentos/reagendar`,
             {
                 method: "POST",
                 headers: {
@@ -442,15 +440,21 @@ const confirmarReagendamento = async () => {
                         {mostrarReagendamento && (
 
                         <div className="reagendamento-container">
-
-                            <h2>Escolha uma nova data</h2>
-
+                           
+                            <label htmlFor="data-reagendamento">
+                                    <span>Escolha a nova data</span>
+                                    <small>Selecione o dia desejado para consultar os horários.</small>
+                                </label> 
+                                
                             <input
+                                id="data-reagendamento"
+                                className="input-data-reagendamento"
                                 type="date"
                                 value={dataNova}
                                 min={new Date().toLocaleDateString("en-CA")}
                                 onChange={e => setDataNova(e.target.value)}
                             />
+                            
 
                             {carregandoHorarios && (
                                 <p>Consultando horários disponíveis...</p>

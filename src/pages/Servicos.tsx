@@ -3,8 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { l_servicos } from "../services/servicos";
 import type { Servico } from "../type/servicos";
-
+import BotaoInstalarPWA from "../components/BotaoInstalarPWA";
+import NavbarIndex from "../components/NavbarSing"
 export default function Servicos() {
+  
   const navigate = useNavigate();
   // const servicos = [
   //   {
@@ -71,6 +73,10 @@ export default function Servicos() {
   };
 
   return (
+    <>     
+     <BotaoInstalarPWA />
+        <NavbarIndex isLoggedIn={false} />
+    
     <div className="servicos-container">
       <div className="servicos-header">
         <h1>Escolha seu Serviço</h1>
@@ -96,5 +102,6 @@ export default function Servicos() {
         ))}
       </div>
     </div>
+    </>
   );
 }

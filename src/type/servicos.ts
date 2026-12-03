@@ -3,7 +3,7 @@ export interface Servico {
     nome: string;
     descricao: string;
     duracao_minutos: number;
-    preco: string;
+    preco: number;
 }
 
 export interface ServicosResponse {

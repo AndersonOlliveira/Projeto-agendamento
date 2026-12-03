@@ -13,8 +13,9 @@ export interface CriarAgendamentoDTO {
 }
 
 export interface RespostaAgendamento {
-  success: boolean;
+  sucesso: boolean;
   message: string;
+  erro: string;
   booking_id?: number;
 }
 

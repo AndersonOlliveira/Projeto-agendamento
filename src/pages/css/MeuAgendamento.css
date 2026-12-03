@@ -160,6 +160,7 @@
     cursor: not-allowed;
 }
 
+
 @media (max-width: 600px) {
     .reagendamento-container {
         padding: 12px;

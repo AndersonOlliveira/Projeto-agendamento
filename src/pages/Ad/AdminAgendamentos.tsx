@@ -1785,30 +1785,30 @@ function selecionarServicoNovoAgendamento(servicoId: string) {
     );
 }
 
-const estiloPagina: CSSProperties = {
-    padding: "30px",
-    color: "#222"
-};
+// const estiloPagina: CSSProperties = {
+//     padding: "30px",
+//     color: "#222"
+// };
 
-const estiloNavegacao: CSSProperties = {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "10px",
-    marginTop: "20px"
-};
+// const estiloNavegacao: CSSProperties = {
+//     display: "flex",
+//     flexWrap: "wrap",
+//     gap: "10px",
+//     marginTop: "20px"
+// };
 
-const estiloBotao: CSSProperties = {
-    padding: "10px 18px",
-    cursor: "pointer",
-    border: "1px solid #ccc",
-    borderRadius: "5px",
-    background: "#fff"
-};
+// const estiloBotao: CSSProperties = {
+//     padding: "10px 18px",
+//     cursor: "pointer",
+//     border: "1px solid #ccc",
+//     borderRadius: "5px",
+//     background: "#fff"
+// };
 
-const estiloTituloSemana: CSSProperties = {
-    marginTop: "25px",
-    textTransform: "capitalize"
-};
+// const estiloTituloSemana: CSSProperties = {
+//     marginTop: "25px",
+//     textTransform: "capitalize"
+// };
 
 const estiloLegenda: CSSProperties = {
     display: "flex",
@@ -1904,49 +1904,49 @@ const estiloAgendamento: CSSProperties = {
     zIndex: 1
 };
 
-const estiloFundoModal: CSSProperties = {
-    position: "fixed",
-    inset: 0,
-    backgroundColor: "rgba(0,0,0,0.55)",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    zIndex: 2000,
-    padding: "15px",
-    boxSizing: "border-box"
-};
+// const estiloFundoModal: CSSProperties = {
+//     position: "fixed",
+//     inset: 0,
+//     backgroundColor: "rgba(0,0,0,0.55)",
+//     display: "flex",
+//     justifyContent: "center",
+//     alignItems: "center",
+//     zIndex: 2000,
+//     padding: "15px",
+//     boxSizing: "border-box"
+// };
 
-const estiloModal: CSSProperties = {
-    backgroundColor: "#fff",
-    padding: "25px",
-    borderRadius: "8px",
-    width: "100%",
-    maxWidth: "500px",
-    maxHeight: "90vh",
-    overflowY: "auto",
-    color: "#222"
-};
+// const estiloModal: CSSProperties = {
+//     backgroundColor: "#fff",
+//     padding: "25px",
+//     borderRadius: "8px",
+//     width: "100%",
+//     maxWidth: "500px",
+//     maxHeight: "90vh",
+//     overflowY: "auto",
+//     color: "#222"
+// };
 
-const estiloCabecalhoModal: CSSProperties = {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    borderBottom: "1px solid #ddd",
-    marginBottom: "20px"
-};
+// const estiloCabecalhoModal: CSSProperties = {
+//     display: "flex",
+//     justifyContent: "space-between",
+//     alignItems: "center",
+//     borderBottom: "1px solid #ddd",
+//     marginBottom: "20px"
+// };
 
-const estiloFechar: CSSProperties = {
-    border: "none",
-    background: "transparent",
-    fontSize: "28px",
-    cursor: "pointer"
-};
+// const estiloFechar: CSSProperties = {
+//     border: "none",
+//     background: "transparent",
+//     fontSize: "28px",
+//     cursor: "pointer"
+// };
 
-const estiloBotoesModal: CSSProperties = {
-    display: "flex",
-    justifyContent: "flex-end",
-    marginTop: "25px"
-};
+// const estiloBotoesModal: CSSProperties = {
+//     display: "flex",
+//     justifyContent: "flex-end",
+//     marginTop: "25px"
+// };
 
 const estiloBotaoModal: CSSProperties = {
     padding: "10px 20px",
@@ -1954,13 +1954,13 @@ const estiloBotaoModal: CSSProperties = {
 };
 
 
-const estiloCampoModal: CSSProperties = {
-    display: "block",
-    width: "100%",
-    padding: "10px",
-    marginTop: "6px",
-    marginBottom: "15px",
-    border: "1px solid #ccc",
-    borderRadius: "5px",
-    boxSizing: "border-box"
-};
+// const estiloCampoModal: CSSProperties = {
+//     display: "block",
+//     width: "100%",
+//     padding: "10px",
+//     marginTop: "6px",
+//     marginBottom: "15px",
+//     border: "1px solid #ccc",
+//     borderRadius: "5px",
+//     boxSizing: "border-box"
+// };

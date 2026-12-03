@@ -5,7 +5,7 @@ import NavbarIndex from "../components/NavbarSing"
 import { useEffect, useState } from "react";
 import { l_servicos } from "../services/servicos";
 import type { Servico } from "../type/servicos";
-
+import BotaoInstalarPWA from "../components/BotaoInstalarPWA";
 
 export default function Servicos() {
 
@@ -50,7 +50,8 @@ export default function Servicos() {
 
   return (
      <>
-      <NavbarIndex isLoggedIn={false} onLogout={false} />
+       <BotaoInstalarPWA />
+        <NavbarIndex isLoggedIn={false} />
     
     <div className="servicos-container">
       <div className="servicos-header">

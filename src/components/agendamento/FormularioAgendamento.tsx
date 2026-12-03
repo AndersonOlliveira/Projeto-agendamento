@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 
-import { criarAgendamento } from "../../services/agendamentos";
+import { criarAgendamentoDTO } from "../../services/agendamentos";
 
 import type {
   CriarAgendamentoDTO,
@@ -54,7 +54,7 @@ export default function FormularioAgendamento({
     try {
       setEnviando(true);
 
-      const resultado = await criarAgendamento(dados);
+    const resultado = await criarAgendamentoDTO(dados);
 
       alert(resultado.message);
 
@@ -72,48 +72,49 @@ export default function FormularioAgendamento({
     }
   }
 
-//   return (
-//     <form
-//       onSubmit={(evento) => {
-//         evento.preventDefault();
-//         void confirmarAgendamento();
-//       }}
-//     >
-//       <h2>Agendar: {servico.nome}</h2>
+  return (
+    <form
+      onSubmit={(evento) => {
+        evento.preventDefault();
+        void confirmarAgendamento();
+      }}
+    >
+      <h2>Agendar: {servico.nome}</h2>
 
-//       <label>
-//         Nome
-//         <input
-//           value={nome}
-//           onChange={(e) => setNome(e.target.value)}
-//           required
-//         />
-//       </label>
+      <label>
+        Nome
+        <input
+          value={nome}
+          onChange={(e) => setNome(e.target.value)}
+          required
+        />
+      </label>
 
-//       <label>
-//         Telefone
-//         <input
-//           value={telefone}
-//           onChange={(e) => setTelefone(e.target.value)}
-//           required
-//         />
-//       </label>
+      <label>
+        Telefone
+        <input
+          value={telefone}
+          onChange={(e) => setTelefone(e.target.value)}
+          required
+        />
+      </label>
 
-//       <label>
-//         E-mail
-//         <input
-//           type="email"
-//           value={email}
-//           onChange={(e) => setEmail(e.target.value)}
-//         />
-//       </label>
+      <label>
+        E-mail
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </label>
 
-//       <p>Data: {dataSelecionada}</p>
-//       <p>Horário: {horarioSelecionado}</p>
+      <p>Data: {dataSelecionada}</p>
+      <p>Horário: {horarioSelecionado}</p>
 
-//       <button type="submit" disabled={enviando}>
-//         {enviando ? "Enviando..." : "Confirmar agendamento"}
-//       </button>
-//     </form>
-//   );
+      <button type="submit" disabled={enviando}>
+        {enviando ? "Enviando..." : "Confirmar agendamento"}
+      </button>
+    </form>
+  );
+
 }

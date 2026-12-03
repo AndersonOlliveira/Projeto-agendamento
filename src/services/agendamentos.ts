@@ -1,36 +1,31 @@
 
-import { apiPost} from "./api";
-import type { DadosAgendamento } from "../type/agendamento";
-// import type {
-//   CriarAgendamentoDTO,
-//   RespostaAgendamento,
-// } from "../type/agendamento";
+import { apiPost } from "./api";
 
-// export async function criarAgendamento(
-//   dados: CriarAgendamentoDTO
-// ): Promise<RespostaAgendamento> {
-//   return apiPost<RespostaAgendamento>(
-//     "/bookings",
-//     dados
-//   );
-// }
+import type {
+  DadosAgendamento,
+  CriarAgendamentoDTO,
+} from "../type/agendamento";
 
-
-// export interface DadosAgendamento {
-//   servico_id: number;
-//   horario: string;
-//   nome: string;
-//   telefone: string;
-//   email: string;
-// }
 export interface RespostaAgendamento {
-  success: boolean;
+  sucesso: boolean;
   message: string;
+  erro?: string;
   booking_id?: number;
 }
 
+// Serviço utilizado pelo DadosCliente.tsx
 export function criarAgendamento(
   dados: DadosAgendamento
+): Promise<RespostaAgendamento> {
+  return apiPost<RespostaAgendamento>(
+    "/agendamentos",
+    dados
+  );
+}
+
+// Serviço utilizado pelo FormularioAgendamento.tsx
+export function criarAgendamentoDTO(
+  dados: CriarAgendamentoDTO
 ): Promise<RespostaAgendamento> {
   return apiPost<RespostaAgendamento>(
     "/agendamentos",

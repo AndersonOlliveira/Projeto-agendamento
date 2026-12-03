@@ -1,6 +1,6 @@
 
 import { apiPost } from "../../services/api";
-import { useState, FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import "../css/Login.css";
 
@@ -96,7 +96,7 @@ export default function AdminLogin() {
                             {erro}
                         </p>
                     )}
-
+                <div className="servicos-grid">
                     <button
                         type="submit"
                         className="btn-login"
@@ -104,7 +104,15 @@ export default function AdminLogin() {
                     >
                         {carregando ? "Entrando..." : "Entrar"}
                     </button>
-
+                    <></>
+                    <button
+                        type="button"
+                        className="btn-cadastrar"
+                        onClick={() => navigate("/")}
+                    >
+                        Voltar
+                    </button>
+                    </div>
                 </form>
 
             </div>

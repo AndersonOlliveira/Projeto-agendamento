@@ -369,6 +369,39 @@ function removerHorario(indice: number) {
         anteriores.filter((_, index) => index !== indice)
     );
 }
+async function alterarStatusProfissional(profissional: Profissional) {
+    const novoStatus = !profissional.ativo;
+
+    const confirmacao = window.confirm(
+        `Deseja ${novoStatus ? "ativar" : "desativar"} o profissional ${profissional.nome}?`
+    );
+
+    if (!confirmacao) return;
+
+    try {
+        const resultado = await apiPatch<RespostaCadastro>(
+            `/admin/profissionais/${profissional.id}/status`,
+            {
+                ativo: novoStatus
+            }
+        );
+
+        if (resultado.status !== 1) {
+            throw new Error(
+                resultado.mensagem || "Não foi possível alterar o status."
+            );
+        }
+
+        await carregarProfissionais();
+
+    } catch (error) {
+        alert(
+            error instanceof Error
+                ? error.message
+                : "Erro ao alterar status do profissional."
+        );
+    }
+}
 
 async function salvarConfiguracao() {
 
